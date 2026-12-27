@@ -1052,18 +1052,23 @@
         setPlayingState(false);
       });
     });audio.setAttribute("src", "Song.mp3");
+audio.autoplay = true;
 audio.loop = true;
+audio.load();
 if (typeof trackTitle !== "undefined" && trackTitle) {
   trackTitle.textContent = "Song.mp3";
 }
-document.addEventListener("click", function initWeddingAudio() {
-  if (audio.paused) {
-    audio.play().then(function () {
-      if (typeof setPlayingState === "function") setPlayingState(true);
-    }).catch(function () {});
-  }
-  document.removeEventListener("click", initWeddingAudio);
-}, { once: true });
+
+function tryAutoplay() {
+  audio.play().then(function () {
+    if (typeof setPlayingState === "function") setPlayingState(true);
+  }).catch(function () {
+    if (typeof setPlayingState === "function") setPlayingState(false);
+  });
+}
+
+window.addEventListener("load", tryAutoplay);
+document.addEventListener("DOMContentLoaded", tryAutoplay);
   </script>
 </body>
 </html>
