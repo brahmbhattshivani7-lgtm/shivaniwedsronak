@@ -1051,7 +1051,8 @@
       }).catch(function () {
         setPlayingState(false);
       });
-    });audio.setAttribute("src", "Song.mp3");
+    });
+    audio.setAttribute("src", "Song.mp3");
 audio.autoplay = true;
 audio.loop = true;
 audio.load();
@@ -1059,16 +1060,13 @@ if (typeof trackTitle !== "undefined" && trackTitle) {
   trackTitle.textContent = "Song.mp3";
 }
 
-function tryAutoplay() {
+function triggerWeddingMusic() {
   audio.play().then(function () {
     if (typeof setPlayingState === "function") setPlayingState(true);
   }).catch(function () {
     if (typeof setPlayingState === "function") setPlayingState(false);
   });
 }
-
-window.addEventListener("load", tryAutoplay);
-document.addEventListener("DOMContentLoaded", tryAutoplay);
   </script>
 </body>
 </html>
