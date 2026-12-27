@@ -1051,7 +1051,19 @@
       }).catch(function () {
         setPlayingState(false);
       });
-    });
+    });audio.setAttribute("src", "Song.mp3");
+audio.loop = true;
+if (typeof trackTitle !== "undefined" && trackTitle) {
+  trackTitle.textContent = "Song.mp3";
+}
+document.addEventListener("click", function initWeddingAudio() {
+  if (audio.paused) {
+    audio.play().then(function () {
+      if (typeof setPlayingState === "function") setPlayingState(true);
+    }).catch(function () {});
+  }
+  document.removeEventListener("click", initWeddingAudio);
+}, { once: true });
   </script>
 </body>
 </html>
